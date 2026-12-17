@@ -130,3 +130,8 @@ export function safeHref(url: string | null | undefined): string | undefined {
   if (!url) return undefined
   return /^https?:\/\//i.test(url) || url.startsWith('/') ? url : undefined
 }
+
+/** Vrai si la valeur ressemble à un identifiant de profil (uuid). */
+export function isUuid(value: string | null | undefined): boolean {
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value ?? '')
+}

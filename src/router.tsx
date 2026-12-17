@@ -6,6 +6,7 @@ import NotFoundPage from './pages/NotFoundPage'
 import ProfilesPage from './pages/ProfilesPage'
 import RouteError from './pages/RouteError'
 import SignupPage from './pages/SignupPage'
+import StudentProfilePage from './pages/StudentProfilePage'
 
 export const router = createBrowserRouter([
   {
@@ -18,6 +19,7 @@ export const router = createBrowserRouter([
         children: [
           { index: true, element: <HomePage /> },
           { path: 'profils', element: <ProfilesPage /> },
+          { path: 'profil/:id', element: <StudentProfilePage /> },
           { path: 'connexion', element: <LoginPage /> },
           { path: 'inscription', element: <SignupPage /> },
           { path: '*', element: <NotFoundPage /> },

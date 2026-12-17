@@ -1,4 +1,11 @@
-import { useId, useState, type InputHTMLAttributes, type ReactNode, type Ref } from 'react'
+import {
+  useId,
+  useState,
+  type InputHTMLAttributes,
+  type ReactNode,
+  type Ref,
+  type TextareaHTMLAttributes,
+} from 'react'
 import s from './Field.module.css'
 
 type TextFieldProps = InputHTMLAttributes<HTMLInputElement> & {
@@ -64,5 +71,58 @@ export function PasswordField(props: Omit<TextFieldProps, 'type' | 'action'>) {
         </button>
       }
     />
+  )
+}
+
+type TextAreaFieldProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
+  label: string
+  value: string
+  error?: string | null
+  hint?: string
+  /** Affiche « 120 / 600 » sous le champ. */
+  max?: number
+}
+
+/** Zone de texte sur plusieurs lignes, avec compteur de caractères. */
+export function TextAreaField({ label, error, hint, max, id, className, value, ...rest }: TextAreaFieldProps) {
+  const autoId = useId()
+  const inputId = id ?? autoId
+  const hintId = hint ? `${inputId}-hint` : undefined
+  const errorId = error ? `${inputId}-error` : undefined
+  const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined
+  const length = value.trim().length
+
+  return (
+    <div className={[s.field, className].filter(Boolean).join(' ')}>
+      <label className={s.label} htmlFor={inputId}>
+        {label}
+      </label>
+      <textarea
+        id={inputId}
+        className={`${s.input} ${s.textarea}`}
+        value={value}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy}
+        {...rest}
+      />
+      <div className={s.below}>
+        {error ? (
+          <p id={errorId} className={s.error}>
+            {error}
+          </p>
+        ) : hint ? (
+          <p id={hintId} className={s.hint}>
+            {hint}
+          </p>
+        ) : (
+          <span />
+        )}
+        {max && (
+          <span className={length > max ? s.counterOver : s.counter} aria-hidden="true">
+            {length} / {max}
+          </span>
+        )}
+      </div>
+    </div>
   )
 }
