@@ -1,0 +1,112 @@
+/* Écrans « Inscrivez-vous ! » et « Reconnectez-vous » de la maquette. */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 44px;
+  width: 100%;
+  padding: 56px 30px 48px;
+}
+
+.title {
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-heavy);
+  text-align: center;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.fields {
+  display: grid;
+  gap: 24px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 28px;
+}
+
+.roles {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.roles legend {
+  margin-bottom: 12px;
+  padding: 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--noir);
+}
+
+.segment {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 42px;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-demi);
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.segment input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segment:has(input:checked) {
+  background: var(--noir);
+  color: var(--blanc);
+}
+
+.segment:has(input:focus-visible) {
+  outline: 2px solid var(--rose);
+  outline-offset: 2px;
+}
+
+.formError {
+  padding: 12px 14px;
+  border-left: 3px solid var(--rouge);
+  background: #fbe9ee;
+  color: var(--rouge);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+}
+
+.switch {
+  align-self: center;
+  padding: 8px;
+  color: var(--noir);
+  font-size: var(--fs-sm);
+  text-align: center;
+  text-decoration: underline;
+}
+
+.notice {
+  display: grid;
+  gap: 16px;
+  text-align: center;
+  font-size: var(--fs-lg);
+  line-height: 1.4;
+}
+
+.notice strong {
+  font-weight: var(--fw-demi);
+  word-break: break-all;
+}

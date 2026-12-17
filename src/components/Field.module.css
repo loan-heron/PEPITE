@@ -1,0 +1,75 @@
+.field {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+}
+
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* 16 px minimum : en dessous, iPhone zoome sur le champ au toucher. */
+.input {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 0 9px;
+  border: 0;
+  border-bottom: 1px solid var(--rose);
+  border-radius: 0;
+  background: transparent;
+  color: var(--noir);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-book);
+  outline: none;
+  transition: box-shadow var(--dur) var(--ease);
+}
+
+.input::placeholder {
+  color: var(--gris-texte);
+  opacity: 1;
+}
+
+.input:focus-visible {
+  box-shadow: inset 0 -1px 0 var(--rose);
+}
+
+.input[aria-invalid='true'] {
+  border-bottom-color: var(--rouge);
+}
+
+.input[aria-invalid='true']:focus-visible {
+  box-shadow: inset 0 -1px 0 var(--rouge);
+}
+
+.withAction .input {
+  padding-right: 76px;
+}
+
+.action {
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  min-height: 32px;
+  padding: 0 4px;
+  color: var(--gris-texte);
+  font-size: var(--fs-sm);
+  text-decoration: underline;
+}
+
+.hint {
+  color: var(--gris-texte);
+  font-size: var(--fs-sm);
+}
+
+.error {
+  color: var(--rouge);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
