@@ -35,6 +35,40 @@ npm run dev                  # http://localhost:5173
 | `npm test`          | Tests unitaires (Vitest)                       |
 | `npm run build`     | Build de production dans `dist/`               |
 
+## Base de données (Supabase)
+
+Tout le schéma est versionné dans [`supabase/migrations`](supabase/migrations) :
+
+| Table                  | Contenu                                                         |
+| ---------------------- | --------------------------------------------------------------- |
+| `students`             | Profil étudiant : spécialité, année, contrat, bio, CV, liens    |
+| `specialties`          | Les 3 spécialités de La Manu (nom, nom court, couleur)          |
+| `student_projects`     | Projets phares (image, titre, description, lien)                |
+| `student_experiences`  | Expériences (poste, entreprise, dates)                          |
+| `skills` / `student_skills` | Compétences et outils                                      |
+| `recruiters`           | Comptes entreprise                                              |
+| `favorites`            | Profils mis en favoris                                          |
+| `conversations` / `messages` | Messagerie entreprise ↔ étudiant (temps réel)             |
+
+Sécurité :
+
+- **RLS partout** : chacun ne modifie que ses propres données.
+- Les profils étudiants sont **publics** (visiteurs non connectés compris), sauf
+  **email et téléphone**, visibles uniquement par l'étudiant et les entreprises connectées
+  (fonction `student_contact`).
+- Le profil est créé automatiquement à l'inscription (trigger `on_auth_user_created`).
+  Un compte étudiant exige une adresse **@lamanu-student.fr** (fonction `is_school_email`).
+- Seule une entreprise peut ouvrir une conversation ; les messages ne sont lisibles
+  que par les deux participants.
+- Stockage : `avatars` et `gallery` (images ≤ 5 Mo), `cvs` (PDF ≤ 5 Mo), chacun
+  n'écrit que dans son dossier.
+
+### Données de démonstration
+
+[`supabase/seed.sql`](supabase/seed.sql) crée 8 étudiants **fictifs** (sans mot de passe)
+pour que l'application ne soit pas vide. Pour les supprimer, exécuter
+[`supabase/demo-remove.sql`](supabase/demo-remove.sql) dans l'éditeur SQL de Supabase.
+
 ## Organisation du dépôt
 
 | Branche       | Rôle                                                        |
