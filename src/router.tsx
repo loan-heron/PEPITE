@@ -3,6 +3,7 @@ import { Layout } from './components/Layout'
 import HomePage from './pages/HomePage'
 import LoginPage from './pages/LoginPage'
 import NotFoundPage from './pages/NotFoundPage'
+import ProfilesPage from './pages/ProfilesPage'
 import RouteError from './pages/RouteError'
 import SignupPage from './pages/SignupPage'
 
@@ -16,6 +17,7 @@ export const router = createBrowserRouter([
         errorElement: <RouteError />,
         children: [
           { index: true, element: <HomePage /> },
+          { path: 'profils', element: <ProfilesPage /> },
           { path: 'connexion', element: <LoginPage /> },
           { path: 'inscription', element: <SignupPage /> },
           { path: '*', element: <NotFoundPage /> },

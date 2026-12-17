@@ -1,0 +1,99 @@
+.section {
+  display: grid;
+  gap: 20px;
+  padding: 18px 0 22px;
+}
+
+.section::after {
+  content: '';
+  height: 6px;
+  margin-top: 4px;
+  border-radius: 13px;
+  background: var(--gris-sheet);
+}
+
+.section:last-child::after {
+  display: none;
+}
+
+.label {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-demi);
+}
+
+.years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.years .chip {
+  white-space: nowrap;
+}
+
+.wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.column {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+/* Puce : contour de sa couleur, pleine quand elle est choisie. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 5px 12px;
+  border: 1.5px solid var(--chip);
+  border-radius: var(--radius-chip);
+  background: transparent;
+  color: var(--fond);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-demi);
+  line-height: 1.2;
+  text-align: left;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--chip);
+  color: var(--chip-text, var(--blanc));
+}
+
+.chip[aria-pressed='true']::before {
+  content: '✓';
+  font-size: var(--fs-md);
+}
+
+.bleu {
+  --chip: #3a7ca5;
+}
+
+.bleu[aria-pressed='true'] {
+  --chip: var(--bleu);
+  border-color: #3a7ca5;
+}
+
+.rose {
+  --chip: var(--rose);
+}
+
+.turquoise {
+  --chip: var(--turquoise);
+  --chip-text: var(--noir);
+}
+
+.status {
+  color: var(--gris);
+  font-size: var(--fs-sm);
+  text-align: center;
+}

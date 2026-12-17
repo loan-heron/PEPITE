@@ -1,0 +1,81 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 24px 0 40px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px 0 16px;
+}
+
+.filterButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 8px;
+  font-size: var(--fs-sm);
+}
+
+.filterButton img {
+  width: 16px;
+  height: auto;
+}
+
+.badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--rose);
+  color: var(--blanc);
+  font-size: 11px;
+  font-weight: var(--fw-bold);
+  line-height: 20px;
+  text-align: center;
+}
+
+.viewButton {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+/* Icône « grille » : 4 carrés comme sur la maquette. */
+.gridIcon {
+  display: grid;
+  grid-template-columns: repeat(2, 10px);
+  grid-template-rows: repeat(2, 9.5px);
+  gap: 4px;
+}
+
+.gridIcon span {
+  border: 1px solid var(--noir);
+  border-radius: 1px;
+}
+
+/* Icône « cartes » : une carte verticale. */
+.cardIcon {
+  width: 15px;
+  height: 22px;
+  border: 1.5px solid var(--noir);
+  border-radius: 3px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  padding: 0 15px;
+}
+
+.count {
+  padding: 0 var(--gutter);
+  color: var(--gris-texte);
+  font-size: var(--fs-sm);
+}
