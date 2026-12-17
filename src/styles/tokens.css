@@ -1,0 +1,51 @@
+/*
+ * Design tokens issus de la maquette Figma PÉPITE.
+ * Police maquette : Futura PT (payante, Adobe Fonts).
+ * Remplacement libre et très proche : Jost (OFL), servie en local via @fontsource.
+ */
+:root {
+  /* Couleurs (styles Figma) */
+  --rose: #e02a88;
+  --rose-clair: #e885b8;
+  --turquoise: #50b9a8;
+  --bleu: #1c4e6d;
+  --noir: #1c1c1c;
+  --blanc: #ffffff;
+  --fond: #fafafa;
+  --gris: #d9d9d9;
+  --gris-champ: #d8d8d8;
+  --gris-ligne: #dadada;
+  --gris-texte: #737373;
+  --gris-sheet: #333333;
+  --rouge: #a80029;
+
+  /* Typographie */
+  --font: 'Jost Variable', 'Futura PT', 'Futura', system-ui, sans-serif;
+  --fw-book: 400;
+  --fw-medium: 500;
+  --fw-demi: 600;
+  --fw-heavy: 700;
+  --fw-bold: 700;
+
+  --fs-display: 32px; /* Desktop/Titre H3 utilisé en hero mobile */
+  --fs-h1: 24px; /* Mobile/Titre H1 */
+  --fs-h2: 20px; /* Mobile/Titre H2 */
+  --fs-h3: 18px; /* Mobile/Titre H3 */
+  --fs-lg: 16px; /* Mobile/Gros texte + Bouton */
+  --fs-md: 14px; /* Mobile/Texte */
+  --fs-sm: 12px; /* Mobile/Petit texte */
+
+  /* Mise en page */
+  --gutter: 25px;
+  --app-max: 480px;
+  --header-h: 64px;
+  --shadow-header: 0 4px 2px rgb(0 0 0 / 25%);
+  --shadow-card: 0 4px 8.2px rgb(0 0 0 / 25%);
+  --radius-sm: 4px;
+  --radius-chip: 12px;
+  --radius-sheet: 25px;
+
+  /* Animations */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur: 200ms;
+}
