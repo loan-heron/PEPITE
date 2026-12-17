@@ -1,10 +1,19 @@
-import logo from './assets/images/logo-pepite.png'
+import { QueryClientProvider } from '@tanstack/react-query'
+import { RouterProvider } from 'react-router'
+import { AuthProvider } from './features/auth/AuthProvider'
+import { queryClient } from './lib/queryClient'
+import { supabaseConfigMissing } from './lib/supabase'
+import ConfigError from './pages/ConfigError'
+import { router } from './router'
 
 export default function App() {
+  if (supabaseConfigMissing) return <ConfigError />
+
   return (
-    <main style={{ padding: 'var(--gutter)', background: 'var(--fond)', minHeight: '100dvh' }}>
-      <img src={logo} alt="PÉPITE" width={154} height={29} />
-      <p style={{ marginTop: 24 }}>Socle du projet prêt.</p>
-    </main>
+    <QueryClientProvider client={queryClient}>
+      <AuthProvider>
+        <RouterProvider router={router} />
+      </AuthProvider>
+    </QueryClientProvider>
   )
 }

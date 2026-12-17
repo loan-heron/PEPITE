@@ -24,8 +24,8 @@
   --fw-book: 400;
   --fw-medium: 500;
   --fw-demi: 600;
-  --fw-heavy: 700;
-  --fw-bold: 700;
+  --fw-heavy: 700; /* Futura PT Heavy */
+  --fw-bold: 750; /* Futura PT Bold (plus gras que Heavy) */
 
   --fs-display: 32px; /* Desktop/Titre H3 utilisé en hero mobile */
   --fs-h1: 24px; /* Mobile/Titre H1 */

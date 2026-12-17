@@ -1,0 +1,48 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+  padding: 0 16px 0 var(--gutter);
+  background: var(--blanc);
+  box-shadow: var(--shadow-header);
+}
+
+.logo {
+  display: block;
+  line-height: 0;
+}
+
+.logo img {
+  width: 154px;
+  height: auto;
+}
+
+.burger {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-right: -8px;
+}
+
+.badge {
+  position: absolute;
+  top: 6px;
+  right: 4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border: 2px solid var(--blanc);
+  border-radius: 9px;
+  background: var(--rose);
+  color: var(--blanc);
+  font-size: 10px;
+  font-weight: var(--fw-bold);
+  line-height: 14px;
+  text-align: center;
+}

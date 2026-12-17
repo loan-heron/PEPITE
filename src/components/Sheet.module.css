@@ -1,0 +1,102 @@
+/* Panneau qui monte du bas de l'écran (filtres, formulaires d'édition). */
+.dialog {
+  width: 100%;
+  max-width: var(--app-max);
+  max-height: 100dvh;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+  animation: fade var(--dur) var(--ease);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  max-height: 92dvh;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  animation: up 260ms var(--ease);
+}
+
+.dark {
+  background: var(--noir);
+  color: var(--fond);
+}
+
+.light {
+  background: var(--blanc);
+  color: var(--noir);
+}
+
+.handle {
+  width: 93px;
+  height: 6px;
+  margin: 12px auto 0;
+  border-radius: 13px;
+  background: var(--gris-sheet);
+}
+
+.light .handle {
+  background: var(--gris);
+}
+
+.head {
+  position: relative;
+  padding: 14px 56px 10px;
+  text-align: center;
+}
+
+.title {
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-heavy);
+}
+
+.close {
+  position: absolute;
+  top: 6px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.light .close img {
+  filter: invert(1);
+}
+
+.body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px var(--gutter) 20px;
+}
+
+.footer {
+  display: flex;
+  gap: 10px;
+  padding: 12px var(--gutter) 16px;
+  border-top: 1px solid rgb(127 127 127 / 25%);
+}
+
+.footer > * {
+  flex: 1;
+}
+
+@keyframes up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}

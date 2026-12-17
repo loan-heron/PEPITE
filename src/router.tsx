@@ -1,0 +1,22 @@
+import { createBrowserRouter } from 'react-router'
+import { Layout } from './components/Layout'
+import HomePage from './pages/HomePage'
+import NotFoundPage from './pages/NotFoundPage'
+import RouteError from './pages/RouteError'
+
+export const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <Layout />,
+    children: [
+      {
+        // Route sans chemin : une erreur dans une page garde l'en-tête et le menu.
+        errorElement: <RouteError />,
+        children: [
+          { index: true, element: <HomePage /> },
+          { path: '*', element: <NotFoundPage /> },
+        ],
+      },
+    ],
+  },
+])
