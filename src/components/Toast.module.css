@@ -1,0 +1,40 @@
+.region {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 50;
+  display: grid;
+  gap: 8px;
+  width: min(calc(100% - 32px), calc(var(--app-max) - 32px));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--noir);
+  color: var(--blanc);
+  font-size: var(--fs-md);
+  box-shadow: var(--shadow-card);
+  pointer-events: auto;
+  animation: pop 220ms var(--ease);
+}
+
+.action {
+  flex: none;
+  color: var(--rose-clair);
+  font-weight: var(--fw-demi);
+  white-space: nowrap;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

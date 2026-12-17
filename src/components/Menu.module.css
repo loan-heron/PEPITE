@@ -1,0 +1,101 @@
+.dialog {
+  width: 100%;
+  max-width: var(--app-max);
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: var(--noir);
+  color: var(--blanc);
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 60%);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 0 var(--gutter) calc(24px + env(safe-area-inset-bottom));
+  animation: slide 240ms var(--ease);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+}
+
+.brand {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.08em;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-right: -10px;
+}
+
+.nav {
+  display: grid;
+  gap: 4px;
+  margin-top: 24px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--gris-sheet);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+}
+
+.link[aria-current='page'] {
+  color: var(--rose);
+}
+
+.count {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 13px;
+  background: var(--rose);
+  color: var(--blanc);
+  font-size: var(--fs-sm);
+  line-height: 26px;
+  text-align: center;
+}
+
+.bottom {
+  display: grid;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 32px;
+}
+
+.who {
+  color: var(--gris);
+  font-size: var(--fs-md);
+}
+
+.who strong {
+  color: var(--blanc);
+  font-weight: var(--fw-demi);
+}
+
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}

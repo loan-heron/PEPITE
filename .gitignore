@@ -27,3 +27,4 @@ npm-debug.log*
 
 # Claude (réglages locaux)
 .claude/settings.local.json
+.claude/launch.json

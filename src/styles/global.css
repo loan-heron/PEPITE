@@ -76,6 +76,15 @@ button:disabled {
   cursor: not-allowed;
 }
 
+/* Pas de défilement de la page derrière un menu ou un panneau ouvert. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+dialog {
+  color: inherit;
+}
+
 :focus-visible {
   outline: 2px solid var(--rose);
   outline-offset: 2px;
