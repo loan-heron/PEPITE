@@ -1,0 +1,135 @@
+.hero {
+  display: grid;
+  gap: 25px;
+  padding: 32px var(--gutter) 28px;
+}
+
+.title {
+  font-size: var(--fs-display);
+  font-weight: var(--fw-demi);
+  line-height: 1.1;
+}
+
+.lead {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+  line-height: 1.35;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.laptop {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 393 / 373;
+  object-fit: cover;
+}
+
+.section {
+  display: grid;
+  gap: 28px;
+  padding: 40px var(--gutter);
+}
+
+.h2 {
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  line-height: 1.15;
+}
+
+.center {
+  text-align: center;
+}
+
+.steps {
+  display: grid;
+  gap: 24px;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 94px 1fr;
+  align-items: center;
+  gap: 18px;
+}
+
+.square {
+  display: grid;
+  place-items: center;
+  width: 94px;
+  height: 94px;
+}
+
+.rose {
+  background: var(--rose);
+}
+
+.turquoise {
+  background: var(--turquoise);
+}
+
+.bleu {
+  background: var(--bleu);
+}
+
+.stepTitle,
+.whyTitle {
+  margin-bottom: 4px;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+}
+
+.stepText,
+.whyText {
+  font-size: var(--fs-md);
+  line-height: 1.4;
+}
+
+.why {
+  background: var(--blanc);
+}
+
+.whyList {
+  display: grid;
+  gap: 26px;
+}
+
+.whyItem {
+  display: grid;
+  grid-template-columns: 71px 1fr;
+  align-items: center;
+  gap: 18px;
+}
+
+.whyIconCircle {
+  display: grid;
+  place-items: center;
+  width: 71px;
+  height: 71px;
+  border-radius: 50%;
+  background: var(--noir);
+}
+
+.final {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 44px var(--gutter);
+  background: var(--noir);
+  color: var(--blanc);
+  text-align: center;
+}
+
+.footer {
+  padding: 20px var(--gutter) calc(20px + env(safe-area-inset-bottom));
+  background: var(--noir);
+  border-top: 1px solid var(--gris-sheet);
+  color: var(--gris);
+  font-size: var(--fs-sm);
+  text-align: center;
+}

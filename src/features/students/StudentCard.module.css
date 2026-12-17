@@ -1,0 +1,171 @@
+/* ---------- Carte à swiper (263 × 459 sur la maquette) ---------- */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 263px;
+  height: 459px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--noir);
+  color: var(--blanc);
+  box-shadow: var(--shadow-card);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.media {
+  position: relative;
+  flex: none;
+  height: 329px;
+  transition: height 260ms var(--ease);
+}
+
+.expanded .media {
+  height: 235px;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 15px;
+  min-height: 0;
+  padding: 18px 15px 15px;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.subtitle {
+  font-size: var(--fs-md);
+  font-style: italic;
+  font-weight: var(--fw-medium);
+  line-height: 1.2;
+}
+
+.contract {
+  color: var(--turquoise);
+  font-size: var(--fs-sm);
+}
+
+.tagline {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.more {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+  animation: reveal 220ms var(--ease);
+}
+
+.profileLink {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  border-radius: 6px;
+  background: var(--rose);
+  color: var(--blanc);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+}
+
+/* ---------- Étoile favori ---------- */
+.star {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transition: transform var(--dur) var(--ease);
+}
+
+.star:active {
+  transform: scale(0.88);
+}
+
+.star img {
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 35%));
+}
+
+/* ---------- Carte de la grille (170 × 218 sur la maquette) ---------- */
+.gridCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 9px 11px 14px;
+  border-radius: 14px;
+  background: var(--noir);
+  color: var(--fond);
+  box-shadow: var(--shadow-card);
+  text-decoration: none;
+  transition: transform var(--dur) var(--ease);
+}
+
+.gridCard:active {
+  transform: scale(0.98);
+}
+
+.gridMedia {
+  height: 117px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.gridIdentity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.gridName {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.gridSubtitle {
+  font-size: var(--fs-sm);
+  font-style: italic;
+  font-weight: var(--fw-medium);
+  line-height: 1.25;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
