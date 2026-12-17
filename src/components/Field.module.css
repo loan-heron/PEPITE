@@ -73,3 +73,39 @@
   font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
 }
+
+.textarea {
+  min-height: 120px;
+  padding: 10px 12px;
+  border: 1px solid var(--rose);
+  border-radius: var(--radius-sm);
+  line-height: 1.4;
+  resize: vertical;
+}
+
+.textarea:focus-visible {
+  box-shadow: 0 0 0 1px var(--rose);
+}
+
+.textarea[aria-invalid='true'] {
+  border-color: var(--rouge);
+}
+
+.below {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: -6px;
+}
+
+.counter,
+.counterOver {
+  flex: none;
+  color: var(--gris-texte);
+  font-size: var(--fs-sm);
+}
+
+.counterOver {
+  color: var(--rouge);
+  font-weight: var(--fw-medium);
+}

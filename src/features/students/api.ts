@@ -109,10 +109,11 @@ async function countStudents(filters: ProfileFilters): Promise<number> {
   return count ?? 0
 }
 
-export function useStudentCards(filters: ProfileFilters) {
+export function useStudentCards(filters: ProfileFilters, options: { enabled?: boolean } = {}) {
   return useQuery({
     queryKey: ['students', 'cards', filtersKey(filters)],
     queryFn: () => fetchStudentCards(filters),
+    enabled: options.enabled ?? true,
   })
 }
 

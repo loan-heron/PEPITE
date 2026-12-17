@@ -1,8 +1,12 @@
+/** Erreur dont le message est déjà prêt à être montré à l'utilisateur. */
+export class UserFacingError extends Error {}
+
 /**
  * Transforme une erreur technique (Supabase, réseau...) en message clair en français.
  * Le message d'origine part dans la console pour le débogage.
  */
 export function toFrenchMessage(error: unknown, fallback = 'Une erreur est survenue. Réessayez.'): string {
+  if (error instanceof UserFacingError) return error.message
   const raw =
     error instanceof Error
       ? error.message

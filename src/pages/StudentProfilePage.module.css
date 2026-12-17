@@ -1,0 +1,420 @@
+/* Page profil étudiant — maquette « home-page · brand » (nœuds 1:882, 1:926, 1:1011). */
+.page {
+  padding: 0 30px 56px;
+}
+
+/* ---------- En-tête ---------- */
+.hero {
+  margin: 0 0 32px;
+}
+
+.banner {
+  position: relative;
+  height: 96px;
+  overflow: hidden;
+  background: var(--gris);
+}
+
+.banner > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.star {
+  top: 4px;
+  right: 4px;
+}
+
+.identity {
+  display: grid;
+  grid-template-columns: 91px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  margin-top: -40px;
+  padding-left: 9px;
+}
+
+.avatar {
+  position: relative;
+  border: 0;
+}
+
+.names {
+  display: grid;
+  gap: 4px;
+  padding-top: 46px;
+  min-width: 0;
+}
+
+.name {
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.subtitle {
+  font-size: var(--fs-md);
+  font-style: italic;
+  font-weight: var(--fw-medium);
+  line-height: 1.25;
+}
+
+.notice {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  margin-bottom: 28px;
+  padding: 16px;
+  border: 1px solid var(--bleu);
+  border-radius: var(--radius-sm);
+  background: var(--blanc);
+  font-size: var(--fs-md);
+  line-height: 1.4;
+}
+
+/* ---------- Infos, coordonnées, liens ---------- */
+.infos {
+  display: grid;
+  gap: 12px;
+  font-size: var(--fs-md);
+}
+
+.looking {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+}
+
+.tagline {
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.contact {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact:empty {
+  display: none;
+}
+
+.contact li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+  overflow-wrap: anywhere;
+}
+
+.contact a {
+  color: inherit;
+}
+
+.hint {
+  color: var(--gris-texte);
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+}
+
+.hint a {
+  color: var(--rose);
+  font-weight: var(--fw-demi);
+}
+
+.links {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.3;
+}
+
+.links li {
+  overflow-wrap: anywhere;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rose);
+  text-underline-offset: 3px;
+}
+
+.ownerRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+/* Bouton « Modifier » de la maquette : contour rose, crayon rose. */
+.edit {
+  min-height: 38px;
+  padding: 8px 12px;
+}
+
+/* ---------- Sections ---------- */
+.sections {
+  display: grid;
+  gap: 50px;
+  margin-top: 36px;
+}
+
+.sections .sections {
+  margin-top: 0;
+}
+
+.section {
+  display: grid;
+  gap: 15px;
+}
+
+.sectionHead,
+.projectsTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sectionTitle {
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  line-height: 1.1;
+}
+
+.separator {
+  height: 1px;
+  background: var(--rose);
+}
+
+.bio {
+  font-size: var(--fs-md);
+  line-height: 1.4;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  color: var(--gris-texte);
+  font-size: var(--fs-md);
+  line-height: 1.4;
+}
+
+/* Bande rose « En savoir plus / Voir moins » */
+.more {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 32px;
+  margin-top: -20px;
+  padding: 6px 10px;
+  background: var(--rose);
+  color: var(--blanc);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+}
+
+/* ---------- Expériences ---------- */
+.xpTitle {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.add {
+  flex: 1;
+  min-height: 36px;
+}
+
+.xp {
+  display: grid;
+  gap: 16px;
+}
+
+.xpHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.xpJob {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.xpActions {
+  display: flex;
+  gap: 8px;
+}
+
+.xpCompany {
+  display: grid;
+  gap: 8px;
+}
+
+.xpLabel {
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-medium);
+}
+
+.company {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: var(--fs-md);
+}
+
+.companyLogo {
+  display: inline-flex;
+  padding: 5px;
+}
+
+.companyName {
+  padding-bottom: 1px;
+  border-bottom: 2px solid var(--rose);
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.location {
+  color: var(--gris-texte);
+}
+
+.period {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+}
+
+.xpDesc {
+  font-size: var(--fs-md);
+  line-height: 1.4;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* Boutons carrés (crayon / poubelle) */
+.iconButton {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--noir);
+  border-radius: var(--radius-sm);
+}
+
+.iconDanger {
+  border-color: var(--rouge);
+  background: var(--rouge);
+}
+
+/* ---------- Compétences ---------- */
+.skills {
+  display: grid;
+  gap: 18px;
+  margin: 3px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-md);
+}
+
+/* ---------- Projets ---------- */
+.projectsTitle {
+  margin-bottom: 15px;
+}
+
+.project {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 20px;
+}
+
+.projectImage {
+  width: 100%;
+  height: auto;
+  max-height: 560px;
+  object-fit: contain;
+  background: var(--gris);
+}
+
+.projectFallback {
+  height: 220px;
+}
+
+.projectText {
+  display: grid;
+  gap: 6px;
+}
+
+.projectTitle {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+}
+
+.projectDesc {
+  font-size: var(--fs-md);
+  line-height: 1.4;
+  white-space: pre-line;
+}
+
+.projectLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.projectLinks a,
+.portfolio {
+  color: var(--noir);
+  font-size: var(--fs-sm);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.portfolio {
+  justify-self: center;
+  padding: 10px;
+}
+
+/* ---------- Suggestions ---------- */
+.suggestions {
+  display: grid;
+  gap: 24px;
+  margin: 64px -15px 0;
+}
+
+.suggestions .sectionTitle {
+  padding: 0 15px;
+}
+
+.suggestionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

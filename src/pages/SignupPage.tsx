@@ -43,8 +43,10 @@ export default function SignupPage() {
   const [submitting, setSubmitting] = useState(false)
   /** Email auquel le lien de confirmation a été envoyé (si Supabase l'exige). */
   const [sentTo, setSentTo] = useState<string | null>(null)
+  /** Un étudiant qui vient de s'inscrire arrive sur son profil pour le compléter. */
+  const [studentJustSignedUp, setStudentJustSignedUp] = useState(false)
 
-  if (userId) return <Navigate to={next} replace />
+  if (userId) return <Navigate to={studentJustSignedUp ? `/profil/${userId}` : next} replace />
 
   function update<K extends keyof SignupValues>(key: K, value: SignupValues[K]) {
     setValues((v) => ({ ...v, [key]: value }))
@@ -65,6 +67,7 @@ export default function SignupPage() {
     }
 
     setSubmitting(true)
+    setStudentJustSignedUp(values.role === 'student')
     const email = values.email.trim()
     try {
       const { data, error } = await supabase.auth.signUp({
