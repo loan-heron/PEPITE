@@ -1,0 +1,106 @@
+.deck {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  outline: none;
+}
+
+.stack {
+  position: relative;
+  width: 263px;
+  height: 459px;
+}
+
+.slot {
+  position: absolute;
+  inset: 0;
+  transition:
+    transform 260ms var(--ease),
+    opacity 260ms var(--ease);
+}
+
+/* Carte du dessous : légèrement plus petite, en attente. */
+.under {
+  opacity: 0.85;
+  transform: translateY(12px) scale(0.94);
+  pointer-events: none;
+}
+
+.top {
+  z-index: 1;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.top:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 4px;
+  border-radius: 22px;
+}
+
+/* Tampons « J'aime » / « Passer » pendant le glissement. */
+.stamp {
+  position: absolute;
+  top: 28px;
+  z-index: 3;
+  padding: 4px 12px;
+  border: 3px solid currentColor;
+  border-radius: 8px;
+  background: rgb(28 28 28 / 55%);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.stampLike {
+  left: 20px;
+  color: var(--rose);
+  transform: rotate(-12deg);
+}
+
+.stampPass {
+  right: 20px;
+  color: var(--fond);
+  transform: rotate(12deg);
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 65px;
+}
+
+.action {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 18%);
+  transition: transform var(--dur) var(--ease);
+}
+
+.action:active:not(:disabled) {
+  transform: scale(0.9);
+}
+
+.hint {
+  max-width: 263px;
+  color: var(--gris-texte);
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slot {
+    transition: none;
+  }
+}

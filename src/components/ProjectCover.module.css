@@ -1,0 +1,51 @@
+.cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+}
+
+.fitCover img {
+  object-fit: cover;
+}
+
+.fitContain img {
+  object-fit: contain;
+}
+
+/* Projet sans image : aplat de la couleur de la spécialité + titre. */
+.fallback {
+  padding: 16px;
+  color: var(--blanc);
+  font-weight: var(--fw-demi);
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.rose {
+  background: var(--rose);
+}
+
+.turquoise {
+  background: var(--turquoise);
+}
+
+.turquoise .fallback {
+  color: var(--noir);
+}
+
+.bleu {
+  background: var(--bleu);
+}
+
+.withImage {
+  background: var(--noir);
+}
