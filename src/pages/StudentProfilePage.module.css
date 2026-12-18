@@ -418,3 +418,8 @@
   padding: 0;
   list-style: none;
 }
+
+/* « Contacter » : entreprises connectées (ou visiteur, invité à se connecter). */
+.contact {
+  margin-top: 20px;
+}

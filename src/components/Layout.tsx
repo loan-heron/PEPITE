@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Outlet, ScrollRestoration } from 'react-router'
+import { useMessagesRealtime, useUnreadCount } from '../features/messages/api'
 import { Header } from './Header'
 import s from './Layout.module.css'
 import { Menu } from './Menu'
@@ -8,7 +9,8 @@ import { ToastProvider } from './ToastProvider'
 /** Gabarit commun : en-tête, menu, contenu de la page. */
 export function Layout() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const unread = 0
+  const unread = useUnreadCount()
+  useMessagesRealtime()
 
   return (
     <ToastProvider>

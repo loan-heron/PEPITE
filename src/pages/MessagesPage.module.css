@@ -1,0 +1,125 @@
+/* Messagerie — maquette nœud 1:39. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 44px var(--gutter) 56px;
+}
+
+.title {
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+}
+
+/* Barre de recherche grise, loupe à gauche. */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 0 10px;
+  background: var(--gris-champ);
+}
+
+.search:focus-within {
+  outline: 2px solid var(--noir);
+  outline-offset: 2px;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 30px;
+  border: 0;
+  background: transparent;
+  color: var(--noir);
+  font: inherit;
+  font-size: var(--fs-lg); /* 16 px : pas de zoom automatique sur iPhone */
+  font-weight: var(--fw-bold);
+  outline: none;
+}
+
+.search input::placeholder {
+  color: var(--noir);
+}
+
+.list {
+  display: grid;
+  gap: 30px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: var(--noir);
+  text-decoration: none;
+}
+
+.body {
+  display: grid;
+  flex: 1;
+  gap: 12px;
+  min-width: 0;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.name {
+  overflow: hidden;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.time {
+  flex-shrink: 0;
+  font-size: var(--fs-sm);
+}
+
+.preview {
+  overflow: hidden;
+  font-size: var(--fs-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.unread .preview,
+.unread .time {
+  font-weight: var(--fw-bold);
+}
+
+.badge {
+  flex-shrink: 0;
+  min-width: 20px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  background: var(--rose);
+  color: var(--blanc);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  text-align: center;
+}
+
+.none {
+  color: var(--gris-texte);
+  font-size: var(--fs-md);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
