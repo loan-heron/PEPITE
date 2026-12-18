@@ -63,11 +63,13 @@ Sécurité :
 - Stockage : `avatars` et `gallery` (images ≤ 5 Mo), `cvs` (PDF ≤ 5 Mo), chacun
   n'écrit que dans son dossier.
 
-### Données de démonstration
+### Profils de l'équipe
 
-[`supabase/seed.sql`](supabase/seed.sql) crée 8 étudiants **fictifs** (sans mot de passe)
-pour que l'application ne soit pas vide. Pour les supprimer, exécuter
-[`supabase/demo-remove.sql`](supabase/demo-remove.sql) dans l'éditeur SQL de Supabase.
+[`supabase/profils.sql`](supabase/profils.sql) crée les profils des 4 étudiants de l'équipe
+(Loan Heron, Erwan Lemoult, Ange Bequet, Raphaël Banquetti), avec les infos et les images
+de leurs portfolios. Les images sont dans [`public/profils/`](public/profils/), réduites en WebP.
+Ces comptes n'ont pas de mot de passe : pour qu'un étudiant gère son profil, lui définir
+un mot de passe et sa vraie adresse dans Supabase (Authentication → Users).
 
 ## Organisation du dépôt
 
