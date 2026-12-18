@@ -67,7 +67,7 @@ Sécurité :
 
 [`supabase/profils.sql`](supabase/profils.sql) crée les profils des 4 étudiants de l'équipe
 (Loan Heron, Erwan Lemoult, Ange Bequet, Raphaël Banquetti), avec les infos et les images
-de leurs portfolios. Les images sont dans [`public/profils/`](public/profils/), réduites en WebP.
+de leurs portfolios. Les images sont dans [`public/portfolios/`](public/portfolios/), réduites en WebP.
 Ces comptes n'ont pas de mot de passe : pour qu'un étudiant gère son profil, lui définir
 un mot de passe et sa vraie adresse dans Supabase (Authentication → Users).
 

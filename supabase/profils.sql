@@ -1,6 +1,6 @@
 -- =============================================================================
 -- PÉPITE : profils des étudiants de l'équipe (infos et images tirées de leurs portfolios)
--- Les images sont servies par l'application : public/profils/<prénom>/...
+-- Les images sont servies par l'application : public/portfolios/<prénom>/...
 -- Les comptes n'ont pas de mot de passe : pour qu'un étudiant gère son profil,
 -- lui définir un mot de passe et sa vraie adresse dans Supabase (Authentication > Users).
 -- Le script peut être relancé : il remet les profils dans l'état ci-dessous.
@@ -50,7 +50,7 @@ update public.students s
     (1, 'c0000000-0000-4000-8000-000000000001', 'ia-data', 1,
      'Développeur full-stack, avec la sécurité et l’IA au cœur du code.',
      'Étudiant en Bachelor Développement & Design à La Manu, je construis des sites et des applications de bout en bout, de la base de données au serveur. La sécurité n’est pas une couche ajoutée à la fin : elle guide le code dès le départ. J’ai fondé Elvo Studio pour créer des sites sur mesure pour les commerces et les indépendants, et je travaille chez Carrefour en CDI étudiant. Je suis passé par les Cadets de la Gendarmerie après le SNU : j’y ai appris à tenir un rythme, à travailler en équipe et à parler simplement avec un client.',
-     '/profils/loan/portrait.webp', 'https://loan-heron.fr', 'https://github.com/loan-heron',
+     '/portfolios/loan/portrait.webp', 'https://loan-heron.fr', 'https://github.com/loan-heron',
      'https://www.linkedin.com/in/loan-heron', 'https://elvo-studio.fr'),
     (2, 'c0000000-0000-4000-8000-000000000002', 'crea', 2,
      'Étudiant en design UX/UI et en design graphique.',
@@ -97,44 +97,44 @@ values
    'https://elvo-studio.fr'),
   ('c0000000-0000-4000-8000-000000000001', 'Carrefour', 'Caissier (CDI étudiant)', null, null);
 
--- 6. Projets (images dans public/profils/<prénom>/)
+-- 6. Projets (images dans public/portfolios/<prénom>/)
 delete from public.student_projects where student_id::text like 'c0000000-0000-4000-8000-00000000000_';
 insert into public.student_projects (student_id, title, description, cover_url, project_url, repo_url, position)
 values
   -- Loan
   ('c0000000-0000-4000-8000-000000000001', 'Brèche',
    'Une école pratique de cybersécurité : 24 modules, du terminal à l’Active Directory. Chaque leçon se termine sur une vraie cible isolée, puis on répare la faille.',
-   '/profils/loan/breche.webp', 'https://breche.loan-heron.fr', null, 0),
+   '/portfolios/loan/breche.webp', 'https://breche.loan-heron.fr', null, 0),
   ('c0000000-0000-4000-8000-000000000001', 'Halteo',
    'Application d’entraînement complète : exercices filtrables par muscle, comptes, programmes, suivi des records et coach IA.',
-   '/profils/loan/halteo.webp', 'https://halteo.loan-heron.fr', null, 1),
+   '/portfolios/loan/halteo.webp', 'https://halteo.loan-heron.fr', null, 1),
   ('c0000000-0000-4000-8000-000000000001', 'Elvo Studio',
    'Le site de mon studio de création de sites web : offres et tarifs, réalisations, méthode de travail et demande de devis.',
-   '/profils/loan/elvo.webp', 'https://elvo-studio.fr', null, 2),
+   '/portfolios/loan/elvo.webp', 'https://elvo-studio.fr', null, 2),
   ('c0000000-0000-4000-8000-000000000001', 'Homelab & Ulysse',
    'Mon serveur personnel (virtualisation, HTTPS, bases de données, sauvegardes automatiques), administré avec l’aide d’Ulysse, un assistant IA.',
    null, null, null, 3),
   -- Erwan
-  ('c0000000-0000-4000-8000-000000000002', 'Affiche Supreme', 'Création d’une affiche pour la nouvelle collection Supreme.', '/profils/erwan/supreme.webp', null, null, 0),
-  ('c0000000-0000-4000-8000-000000000002', 'Babyboi', 'Conception d’une cover pour un album fictif.', '/profils/erwan/babyboi.webp', null, null, 1),
-  ('c0000000-0000-4000-8000-000000000002', 'The Music Times', 'Conception d’une première page de journal.', '/profils/erwan/music-times.webp', null, null, 2),
-  ('c0000000-0000-4000-8000-000000000002', 'Nostalgia', 'Projet personnel pour un album fictif.', '/profils/erwan/nostalgia.webp', null, null, 3),
-  ('c0000000-0000-4000-8000-000000000002', 'Street Fusion', 'Création d’un site web pour un foodtruck fictif (UX/UI, HTML/CSS).', '/profils/erwan/street-fusion.webp', null, null, 4),
-  ('c0000000-0000-4000-8000-000000000002', 'Parkease', 'Création d’une maquette pour une application mobile fictive.', '/profils/erwan/parkease.webp', null, null, 5),
-  ('c0000000-0000-4000-8000-000000000002', 'Culture & Co', 'Création d’une maquette pour une application fictive.', '/profils/erwan/culture-co.webp', null, null, 6),
-  ('c0000000-0000-4000-8000-000000000002', 'Super Mega Pizza 2000', 'Création d’une affiche pour une pizzeria fictive.', '/profils/erwan/pizza.webp', null, null, 7),
+  ('c0000000-0000-4000-8000-000000000002', 'Affiche Supreme', 'Création d’une affiche pour la nouvelle collection Supreme.', '/portfolios/erwan/supreme.webp', null, null, 0),
+  ('c0000000-0000-4000-8000-000000000002', 'Babyboi', 'Conception d’une cover pour un album fictif.', '/portfolios/erwan/babyboi.webp', null, null, 1),
+  ('c0000000-0000-4000-8000-000000000002', 'The Music Times', 'Conception d’une première page de journal.', '/portfolios/erwan/music-times.webp', null, null, 2),
+  ('c0000000-0000-4000-8000-000000000002', 'Nostalgia', 'Projet personnel pour un album fictif.', '/portfolios/erwan/nostalgia.webp', null, null, 3),
+  ('c0000000-0000-4000-8000-000000000002', 'Street Fusion', 'Création d’un site web pour un foodtruck fictif (UX/UI, HTML/CSS).', '/portfolios/erwan/street-fusion.webp', null, null, 4),
+  ('c0000000-0000-4000-8000-000000000002', 'Parkease', 'Création d’une maquette pour une application mobile fictive.', '/portfolios/erwan/parkease.webp', null, null, 5),
+  ('c0000000-0000-4000-8000-000000000002', 'Culture & Co', 'Création d’une maquette pour une application fictive.', '/portfolios/erwan/culture-co.webp', null, null, 6),
+  ('c0000000-0000-4000-8000-000000000002', 'Super Mega Pizza 2000', 'Création d’une affiche pour une pizzeria fictive.', '/portfolios/erwan/pizza.webp', null, null, 7),
   -- Ange
-  ('c0000000-0000-4000-8000-000000000003', 'Star Wars', 'Projet thématique Star Wars (HTML, CSS, JavaScript).', '/profils/ange/star-wars.webp', 'https://star-wars-rosy-mu.vercel.app/', 'https://github.com/Michtigris/Star-wars', 0),
-  ('c0000000-0000-4000-8000-000000000003', 'Rainbow Photo', 'Galerie photo au style rainbow (HTML, CSS).', '/profils/ange/rainbow.webp', 'https://rainbow-photo.vercel.app/', 'https://github.com/Michtigris/RAINBOW-PHOTO', 1),
-  ('c0000000-0000-4000-8000-000000000003', 'Pantone', 'Projet autour des couleurs Pantone (HTML, CSS).', '/profils/ange/pantone.webp', 'https://pantone-lime.vercel.app/', 'https://github.com/Michtigris/PANTONE', 2),
-  ('c0000000-0000-4000-8000-000000000003', 'Catalogue de livres', 'Une bibliothèque de livres en ligne (HTML, CSS, JavaScript).', '/profils/ange/catalogue.webp', 'https://catalogue-de-livres.vercel.app/', 'https://github.com/Michtigris/Catalogue-de-Livres', 3),
-  ('c0000000-0000-4000-8000-000000000003', 'Club Lecture', 'Site pour un club de lecture (HTML, CSS).', '/profils/ange/club-lecture.webp', 'https://club-lecture-three.vercel.app/', 'https://github.com/Michtigris/Club-Lecture', 4),
-  ('c0000000-0000-4000-8000-000000000003', 'Interface Âge', 'Interface en HTML, CSS et JavaScript.', '/profils/ange/age.webp', 'https://js-age-eight.vercel.app/', 'https://github.com/Michtigris/Js-Age', 5),
+  ('c0000000-0000-4000-8000-000000000003', 'Star Wars', 'Projet thématique Star Wars (HTML, CSS, JavaScript).', '/portfolios/ange/star-wars.webp', 'https://star-wars-rosy-mu.vercel.app/', 'https://github.com/Michtigris/Star-wars', 0),
+  ('c0000000-0000-4000-8000-000000000003', 'Rainbow Photo', 'Galerie photo au style rainbow (HTML, CSS).', '/portfolios/ange/rainbow.webp', 'https://rainbow-photo.vercel.app/', 'https://github.com/Michtigris/RAINBOW-PHOTO', 1),
+  ('c0000000-0000-4000-8000-000000000003', 'Pantone', 'Projet autour des couleurs Pantone (HTML, CSS).', '/portfolios/ange/pantone.webp', 'https://pantone-lime.vercel.app/', 'https://github.com/Michtigris/PANTONE', 2),
+  ('c0000000-0000-4000-8000-000000000003', 'Catalogue de livres', 'Une bibliothèque de livres en ligne (HTML, CSS, JavaScript).', '/portfolios/ange/catalogue.webp', 'https://catalogue-de-livres.vercel.app/', 'https://github.com/Michtigris/Catalogue-de-Livres', 3),
+  ('c0000000-0000-4000-8000-000000000003', 'Club Lecture', 'Site pour un club de lecture (HTML, CSS).', '/portfolios/ange/club-lecture.webp', 'https://club-lecture-three.vercel.app/', 'https://github.com/Michtigris/Club-Lecture', 4),
+  ('c0000000-0000-4000-8000-000000000003', 'Interface Âge', 'Interface en HTML, CSS et JavaScript.', '/portfolios/ange/age.webp', 'https://js-age-eight.vercel.app/', 'https://github.com/Michtigris/Js-Age', 5),
   -- Raphaël
-  ('c0000000-0000-4000-8000-000000000004', 'Resonance', 'Pages créées avec les méthodes SMACSS et BEM (SCSS, NPM).', '/profils/raphael/resonance.webp', 'https://gitflow-sigma.vercel.app/', 'https://github.com/h-raph/Resonance', 0),
-  ('c0000000-0000-4000-8000-000000000004', 'Médiathèque', 'Une page en Sass suivant la méthode BEM.', '/profils/raphael/mediatheque.webp', 'https://mediatheque-tau.vercel.app/', 'https://github.com/h-raph/Mediatheque', 1),
+  ('c0000000-0000-4000-8000-000000000004', 'Resonance', 'Pages créées avec les méthodes SMACSS et BEM (SCSS, NPM).', '/portfolios/raphael/resonance.webp', 'https://gitflow-sigma.vercel.app/', 'https://github.com/h-raph/Resonance', 0),
+  ('c0000000-0000-4000-8000-000000000004', 'Médiathèque', 'Une page en Sass suivant la méthode BEM.', '/portfolios/raphael/mediatheque.webp', 'https://mediatheque-tau.vercel.app/', 'https://github.com/h-raph/Mediatheque', 1),
   ('c0000000-0000-4000-8000-000000000004', 'Mangathèque', 'Bibliothèque de mangas : les couvertures sont récupérées via l’API AniList.', null, 'https://mangatheque.alwaysdata.net/index.php', 'https://github.com/h-raph/Librairy-mangatheque', 2),
   ('c0000000-0000-4000-8000-000000000004', 'Mini-jeu hacking', 'Shoot’em up isométrique inspiré des phases de piratage de NieR:Automata (JavaScript, three.js).', null, 'https://portfolio-two-zeta-45.vercel.app/pages/miniGame.html', null, 3),
-  ('c0000000-0000-4000-8000-000000000004', 'Site mariage', 'Mise en forme d’une page avec CSS.', '/profils/raphael/mariage.webp', 'https://site-mariage-six.vercel.app/', 'https://github.com/h-raph/Site-mariage', 4),
-  ('c0000000-0000-4000-8000-000000000004', 'Star Wars, la première trilogie', 'Mise en forme d’une page avec CSS.', '/profils/raphael/star-wars.webp', 'https://star-wars-trilogie.vercel.app/', 'https://github.com/h-raph/star-wars-trilogie', 5),
-  ('c0000000-0000-4000-8000-000000000004', 'Collectif Rainbow Photo', 'Mise en forme d’une page avec CSS.', '/profils/raphael/rainbow.webp', 'https://collectif-rainbow-photo.vercel.app/', 'https://github.com/h-raph/Collectif-Rainbow-Photo', 6);
+  ('c0000000-0000-4000-8000-000000000004', 'Site mariage', 'Mise en forme d’une page avec CSS.', '/portfolios/raphael/mariage.webp', 'https://site-mariage-six.vercel.app/', 'https://github.com/h-raph/Site-mariage', 4),
+  ('c0000000-0000-4000-8000-000000000004', 'Star Wars, la première trilogie', 'Mise en forme d’une page avec CSS.', '/portfolios/raphael/star-wars.webp', 'https://star-wars-trilogie.vercel.app/', 'https://github.com/h-raph/star-wars-trilogie', 5),
+  ('c0000000-0000-4000-8000-000000000004', 'Collectif Rainbow Photo', 'Mise en forme d’une page avec CSS.', '/portfolios/raphael/rainbow.webp', 'https://collectif-rainbow-photo.vercel.app/', 'https://github.com/h-raph/Collectif-Rainbow-Photo', 6);
