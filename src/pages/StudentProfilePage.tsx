@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { Link, useLocation, useParams } from 'react-router'
+import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import bulletIcon from '../assets/icons/bullet.svg'
 import buildingIcon from '../assets/icons/icon-building.svg'
 import downloadIcon from '../assets/icons/icon-download.svg'
@@ -12,13 +12,14 @@ import pinIcon from '../assets/icons/icon-pin.svg'
 import plusIcon from '../assets/icons/icon-plus.svg'
 import trashIcon from '../assets/icons/icon-trash.svg'
 import { Avatar } from '../components/Avatar'
-import { ButtonLink } from '../components/Button'
+import { Button, ButtonLink } from '../components/Button'
 import { buttonClass } from '../components/buttonClass'
 import { ProjectCover } from '../components/ProjectCover'
 import { EmptyState, ErrorState, Loader } from '../components/States'
 import { useToast } from '../components/toastContext'
 import { useAuth } from '../features/auth/useAuth'
 import { useFavoriteIds, useToggleFavorite } from '../features/favorites/useFavorites'
+import { startConversation } from '../features/messages/api'
 import {
   deleteExperience,
   useProfileAction,
@@ -78,6 +79,8 @@ function ProfileView({ profile }: { profile: StudentProfile }) {
   const { userId, me } = useAuth()
   const location = useLocation()
   const toast = useToast()
+  const navigate = useNavigate()
+  const [contacting, setContacting] = useState(false)
   const isOwner = userId === profile.id
   const isRecruiter = me?.role === 'recruiter'
   const [expanded, setExpanded] = useState(false)
@@ -105,6 +108,24 @@ function ProfileView({ profile }: { profile: StudentProfile }) {
     const active = favorites.has(profile.id)
     toggleFavorite.mutate({ studentId: profile.id, favorite: !active })
     toast.show(active ? `${name} retiré(e) de vos favoris.` : `${name} ajouté(e) à vos favoris.`)
+  }
+
+  async function handleContact() {
+    if (!userId) {
+      toast.show('Connectez-vous avec un compte entreprise pour écrire à cet étudiant.', {
+        label: 'Se connecter',
+        to: loginLink,
+      })
+      return
+    }
+    setContacting(true)
+    try {
+      const conversationId = await startConversation(profile.id)
+      navigate(`/messagerie/${conversationId}`)
+    } catch (error) {
+      setContacting(false)
+      toast.show(toFrenchMessage(error, 'Impossible d’ouvrir la conversation. Réessayez.'))
+    }
   }
 
   async function handleDeleteExperience(xp: Experience) {
@@ -154,6 +175,11 @@ function ProfileView({ profile }: { profile: StudentProfile }) {
             <p className={s.subtitle}>{cardSubtitle(profile)}</p>
           </div>
         </div>
+        {!isOwner && (!userId || isRecruiter) && (
+          <Button variant="primary" block className={s.contact} onClick={handleContact} loading={contacting}>
+            Contacter
+          </Button>
+        )}
       </header>
 
       {isOwner && incomplete && (

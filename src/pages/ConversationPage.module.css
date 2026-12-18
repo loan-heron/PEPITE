@@ -1,0 +1,206 @@
+/* Conversation — maquette nœud 1:69. */
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* Bandeau rose avec la personne. */
+.banner {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 15px var(--gutter) 15px 8px;
+  background: var(--rose);
+  color: var(--blanc);
+}
+
+.back {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 32px;
+  height: 44px;
+  color: var(--blanc);
+  font-size: 34px;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--blanc);
+  text-decoration: none;
+}
+
+.who {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-heavy);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.subtitle {
+  overflow: hidden;
+  font-size: var(--fs-md);
+  font-style: italic;
+  font-weight: var(--fw-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Fil de messages. */
+.thread {
+  flex: 1;
+  padding: 30px var(--gutter) 24px;
+}
+
+.messages {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  display: grid;
+  gap: 18px;
+}
+
+.day {
+  color: var(--gris-texte);
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+
+.message {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  padding-right: 32px;
+}
+
+.mine {
+  flex-direction: row-reverse;
+  padding-right: 0;
+  padding-left: 56px;
+}
+
+.bubble {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 10px 12px;
+  background: var(--gris);
+}
+
+.mine .bubble {
+  background: var(--noir);
+  color: var(--blanc);
+}
+
+.text {
+  font-size: var(--fs-md);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.meta {
+  justify-self: end;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.empty {
+  padding: 40px 0;
+  color: var(--gris-texte);
+  font-size: var(--fs-md);
+  text-align: center;
+}
+
+/* Champ « Message » collé en bas. */
+.composer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 11px;
+  padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom));
+  background: var(--fond);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  min-height: 34px;
+  max-height: 140px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 0;
+  background: var(--gris-champ);
+  color: var(--noir);
+  font: inherit;
+  font-size: var(--fs-lg); /* 16 px : pas de zoom automatique sur iPhone */
+  font-weight: var(--fw-bold);
+  line-height: 1.35;
+  resize: none;
+  field-sizing: content;
+}
+
+.input::placeholder {
+  color: var(--noir);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--noir);
+  outline-offset: 2px;
+}
+
+.send {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: var(--rose);
+  color: var(--blanc);
+  transition: opacity var(--dur) var(--ease);
+}
+
+.send:disabled {
+  background: var(--gris-champ);
+  color: var(--noir);
+  opacity: 0.6;
+}
+
+.error {
+  width: 100%;
+  color: var(--rouge);
+  font-size: var(--fs-sm);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

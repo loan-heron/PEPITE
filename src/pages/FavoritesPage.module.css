@@ -1,0 +1,31 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 44px 15px 56px;
+}
+
+.title {
+  padding: 0 10px;
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+}
+
+.count {
+  padding: 0 10px;
+  color: var(--gris-texte);
+  font-size: var(--fs-md);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cell {
+  min-width: 0;
+}
